@@ -24,3 +24,11 @@ Relational PostgreSQL database schema, realistic seed data, and validation queri
 2. **Build the tables**
    ```bash
    psql -U postgres -d revoshop_db -f schema.sql
+   
+3. **Load sample data** into `users`, `categories`, `products`, `orders`, and `order_items`:
+   ```bash
+   psql -U postgres -d revoshop_db -f seed.sql
+   
+4. **Run the validation queries:**
+   ```bash
+   psql -U postgres -d revoshop_db -f queries.sql
