@@ -1,0 +1,17 @@
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Environment and local database backups
+.env
+*.env.local
+*.sql.bak
+*.dump
+*.log
+
+# Python / SQLAlchemy (for Checkpoint 2)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
