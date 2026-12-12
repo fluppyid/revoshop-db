@@ -19,6 +19,7 @@ def create_user():
     password = data.get("password") or ""
     phone_number = (data.get("phone_number") or "").strip() or None
     shipping_address = (data.get("shipping_address") or "").strip()
+    role = (data.get("role") or "customer").strip().lower()
 
     if not full_name or not email or not password or not shipping_address:
         return (
@@ -30,12 +31,16 @@ def create_user():
             400,
         )
 
+    if role not in {"customer", "admin"}:
+        return jsonify({"error": "role must be 'customer' or 'admin'"}), 400
+
     new_user = User(
         full_name=full_name,
         email=email,
         password_hash=generate_password_hash(password),
         phone_number=phone_number,
         shipping_address=shipping_address,
+        role=role,
     )
 
     try:

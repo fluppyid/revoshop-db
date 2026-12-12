@@ -11,6 +11,9 @@ class User(db.Model):
     password_hash = db.Column(db.Text, nullable=False)
     phone_number = db.Column(db.String(30), nullable=True)
     shipping_address = db.Column(db.Text, nullable=False)
+    role = db.Column(
+        db.String(30), nullable=False, default="customer", server_default="customer"
+    )
     created_at = db.Column(
         db.DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc),
@@ -26,6 +29,7 @@ class User(db.Model):
             "email": self.email,
             "phone_number": self.phone_number,
             "shipping_address": self.shipping_address,
+            "role": self.role,
             "created_at": self.created_at.isoformat() if self.created_at else None,
         }
 
