@@ -48,13 +48,16 @@ class Category(db.Model):
 
     products = db.relationship("Product", back_populates="category", lazy=True)
 
-    def to_dict(self):
-        return {
+    def to_dict(self, include_products=False):
+        data = {
             "id": self.id,
             "name": self.name,
             "description": self.description,
             "created_at": self.created_at.isoformat() if self.created_at else None,
         }
+        if include_products:
+            data["products"] = [p.to_dict() for p in self.products]
+        return data
 
 
 class Product(db.Model):
@@ -143,6 +146,8 @@ class OrderItem(db.Model):
             "id": self.id,
             "order_id": self.order_id,
             "product_id": self.product_id,
+            "product_name": self.product.name if self.product else None,
+            "product_sku": self.product.sku if self.product else None,
             "quantity": self.quantity,
             "unit_price": float(self.unit_price),
         }
