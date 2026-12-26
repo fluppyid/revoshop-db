@@ -16,8 +16,8 @@ revoshop-db/
 │   ├── extensions.py         # SQLAlchemy & Flask-Migrate instances
 │   ├── models.py             # User, Category, Product, Order, OrderItem models
 │   └── routes.py             # REST API endpoints
-├── docs/                     # Verification screenshots (pytest, Locust, ERD, Postman)
 ├── migrations/               # Alembic / Flask-Migrate version history
+├── screenshots/CP3/          # Verification screenshots (pytest, Locust, ERD, Postman)
 ├── tests/
 │   └── test_categories.py    # Category CRUD pytest suite (transaction-rollback fixtures)
 ├── .env.example              # Environment variable template (no real secrets)
@@ -79,6 +79,7 @@ revoshop-db/
 
 | Resource | Method | Endpoint | Description |
 | :--- | :--- | :--- | :--- |
+| **Auth** | `POST` | `/auth/login` | Authenticate user with `email` and `password` |
 | **Users** | `POST` | `/users` | Register a new user (`full_name`, `email`, `password`, `shipping_address`, optional `phone_number`, `role`) |
 | **Users** | `GET` | `/users` | List all registered users |
 | **Users** | `GET` | `/users/<id>` | Retrieve a single user by ID |
@@ -91,11 +92,13 @@ revoshop-db/
 | **Products** | `GET` | `/products/<id>` | Retrieve a single product by ID |
 | **Products** | `POST` | `/products` | Create a new product (`category_id`, `name`, `sku`, `price`, `stock_quantity`) |
 | **Products** | `PUT` | `/products/<id>` | Update an existing product |
-| **Products** | `DELETE` | `/products/<id>` | Delete a product (if unreferenced by orders) |
+| **Products** | `DELETE` | `/products/<id>` | Delete a product (blocked if active orders exist) |
 | **Orders** | `POST` | `/orders` | Place a multi-item order, calculate `total_amount`, and decrement stock |
 | **Orders** | `GET` | `/orders` | List all orders with line items (supports `?user_id=<id>`) |
 | **Orders** | `GET` | `/orders/<id>` | Retrieve a single order and its items |
+| **Orders** | `PUT` | `/orders/<id>` | Update an existing order (e.g., `status`) |
 | **Orders** | `PATCH` | `/orders/<id>/status` | Update order status (`pending`, `paid`, `shipped`, `delivered`, `cancelled`) |
+| **Orders** | `DELETE` | `/orders/<id>` | Delete an order and restore product stock |
 
 ## Automated Testing (`pytest`)
 
@@ -114,7 +117,7 @@ python -m pytest -v
 A local load simulation (`locustfile.py`) ramped concurrency from **50 → 100 → 150 → 200 users** against the live Flask API (`GET /products`, `GET /categories`, and `GET /orders`).
 
 ```bash
-locust -f locustfile.py --host=[http://127.0.0.1:5000](http://127.0.0.1:5000)
+locust -f locustfile.py --host=http://127.0.0.1:5000
 ```
 
 ### Results at 200 Concurrent Users
@@ -145,8 +148,8 @@ Updated PostgreSQL schema (`revoshop_db`) including `users.role` (`VARCHAR(30)`,
 - **DELETE `/categories/<id>`** — `200 OK`
 - **GET `/products/999999`** — `404 Not Found`
 
-![Postman GET Products](screenshots/CP3/GET(Read).png)
-![Postman POST Category](screenshots/CP3/POST(Create).png)
-![Postman PUT Category](screenshots/CP3/PUT(Update).png)
-![Postman DELETE Category](screenshots/CP3/DELETE(Delete).png)
+![Postman GET Products](<screenshots/CP3/GET(Read).png>)
+![Postman POST Category](<screenshots/CP3/POST(Create).png>)
+![Postman PUT Category](<screenshots/CP3/PUT(Update).png>)
+![Postman DELETE Category](<screenshots/CP3/DELETE(Delete).png>)
 ![Postman GET Products NOT FOUND](screenshots/CP3/404_Error.png)
