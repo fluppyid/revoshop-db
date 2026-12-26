@@ -114,7 +114,7 @@ python -m pytest -v
 
 ## Load Testing (`Locust`)
 
-A local load simulation (`locustfile.py`) ramped concurrency from **50 → 100 → 150 → 200 users** against the live Flask API (`GET /products`, `GET /categories`, and `GET /orders`).
+A local load simulation (`locustfile.py`) ramped concurrency from **50 -> 100 -> 150 -> 200 users** against the live Flask API (`GET /products`, `GET /categories`, and `GET /orders`).
 
 ```bash
 locust -f locustfile.py --host=http://127.0.0.1:5000
