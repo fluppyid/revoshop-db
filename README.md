@@ -149,4 +149,4 @@ Updated PostgreSQL schema (`revoshop_db`) including `users.role` (`VARCHAR(30)`,
 ![Postman POST Category](screenshots/CP3/POST(Create).png)
 ![Postman PUT Category](screenshots/CP3/PUT(Update).png)
 ![Postman DELETE Category](screenshots/CP3/DELETE(Delete).png)
-![Postman GET Products NOT FOUND](screenshots/CP3/404 Error Case.png)
+![Postman GET Products NOT FOUND](screenshots/CP3/404_Error.png)
